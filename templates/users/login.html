@@ -76,6 +76,8 @@
                 {% trans "Don't have an account?" %} <a href="{% url 'register' %}">{% trans "Create Account" %}</a>
             </div>
 
+            <div class="login-alt"><a href="{% url 'training_sample' %}">Try a public training sample</a></div>
+
             {% if is_debug %}
             <div class="login-hint">
                 <strong>{% trans "Demo Credentials" %}</strong><br>
@@ -109,3 +111,4 @@
     </script>
 </body>
 </html>
+

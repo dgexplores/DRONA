@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRONA | Staff training sample</title>
+<link rel="stylesheet" href="{% static 'css/public_sample.css' %}">
+</head>
+<body>
+<header><a class="brand" href="{% url 'login' %}">DRONA<span> Staff Learning</span></a><a href="{% url 'login' %}">Employee sign-in ↗</a></header>
+<main>
+<div class="intro"><p class="eyebrow">Staff onboarding · Sample SOP</p><h1>Protecting student records</h1><p>Learn how front-desk and administrative staff can handle student information responsibly. Review the short lesson, then complete a knowledge check.</p><div class="notice"><strong>Public, fictional training sample.</strong> No staff record or certificate is created. Employee-specific courses, videos, quizzes and progress require staff sign-in.</div></div>
+<div class="layout">
+<section class="lesson"><h2>Lesson: information handling</h2><p class="muted">Approx. 2 minutes</p><ol>
+<li><h3>Check authorization first</h3><p>Confirm the requester’s identity and access rights before sharing records. Follow your institution's approved process.</p></li>
+<li><h3>Minimize information exposure</h3><p>Use the approved system, view only the necessary fields, and never make unnecessary copies or share records in informal groups.</p></li>
+<li><h3>Report potential incidents</h3><p>If information may have been disclosed incorrectly, follow the institution's incident-reporting process promptly.</p></li>
+</ol><p class="muted">This fictional SOP illustrates a general training concept, not an institution-specific legal policy.</p></section>
+<section class="quiz" aria-labelledby="quiz-title">
+<h2 id="quiz-title">Knowledge check</h2>
+<p class="muted">3 questions · 70% pass requirement · graded on the server</p>
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+{% if results %}
+<div class="result {% if passed %}pass{% endif %}" role="status"><span class="muted">Your score</span><strong>{{ score }} / {{ total }}</strong><h3>{% if passed %}Sample passed{% else %}Review and retry{% endif %}</h3><p>Results apply to this sample only.</p></div>
+<ol class="reviews">{% for result in results %}<li><strong>{{ result.prompt }}</strong><p class="{% if result.correct %}correct{% else %}incorrect{% endif %}">{% if result.correct %}Correct{% else %}Review needed{% endif %}</p><p>{{ result.explanation }}</p></li>{% endfor %}</ol>
+<a class="button" href="{% url 'training_sample' %}">Try again</a>
+{% else %}
+<form method="post" action="{% url 'training_sample' %}">
+{% csrf_token %}
+{% for q in questions %}
+<fieldset><legend>{{ forloop.counter }}. {{ q.prompt }}</legend>
+{% for value, label in q.options %}<label class="option"><input type="radio" name="{{ q.key }}" value="{{ value }}" required><span>{{ label }}</span></label>{% endfor %}
+</fieldset>
+{% endfor %}
+<button type="submit">Submit knowledge check</button>
+</form>
+{% endif %}
+</section>
+</div>
+</main><footer>DRONA · Staff learning and training management</footer>
+</body>
+</html>

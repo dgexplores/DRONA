@@ -4,6 +4,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.http import HttpResponse
 from django.core.exceptions import SuspiciousFileOperation
+from srms_dorna.public_sample import training_sample
 from django.contrib.auth import views as auth_views
 
 from apps.users import views as user_views
@@ -47,6 +48,9 @@ urlpatterns = [
 
     # Admin
     path('admin/', admin.site.urls),
+
+    # Independent, fictional training sample; no employee access.
+    path('sample-training/', training_sample, name='training_sample'),
 
     # Auth & Users
     path('login/', user_views.login_view, name='login'),
@@ -116,3 +120,4 @@ else:
     urlpatterns += [
         path(f'{settings.MEDIA_URL.lstrip("/")}<path:path>', protected_media),
     ]
+

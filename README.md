@@ -12,7 +12,7 @@ A training portal for the **non-teaching staff** of SRMS Group of Institutions. 
 SOP videos, take quizzes, earn QR-verifiable certificates, and see what training is still pending.
 Their Head of Department and the Super Admin build courses and track progress.
 
-**Django 6.0.8 · Python 3.12 · PostgreSQL · 203 tests · 0 dependency advisories · English/हिन्दी**
+**Django 6.0.8 · Python 3.12 · PostgreSQL · 209 tests (local regression run) · English/हिन्दी**
 
 ## 60-second brief
 
@@ -87,6 +87,10 @@ none published. The operator reads them from the macOS keychain —
 
 ---
 
+## Try the public training sample
+
+A panel visitor can open [the training sample](https://dronav2.onrender.com/sample-training/) or follow the link on the login page. It is a fictional information-handling SOP with a three-question, server-graded knowledge check and feedback. It is intentionally independent of employees, staff records, and real certification. No sign-in or AI provider is needed. The real authenticated staff/HOD/admin workflows remain protected.
+
 ## What a user gets
 
 | Role | Screens |
@@ -146,7 +150,7 @@ written up in [`ROADMAP.md`](ROADMAP.md) with the reasoning.
 ./venv/bin/python manage.py test apps --settings=srms_dorna.test_settings
 ```
 
-203 tests covering auth, RBAC, the approval flow, rate limiting, quizzes, certificates, the
+209 tests covering auth, RBAC, the approval flow, rate limiting, quizzes, certificates, the
 certificate directory, course assignment, calendar gating and analytics — plus a named regression
 test for every defect in [`ENGINEERING.md`](ENGINEERING.md). Tests write PDFs to a temp directory,
 so a run leaves the working tree clean.
