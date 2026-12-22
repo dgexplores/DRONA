@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRMS DRONA · Interactive demo</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body style="--brand:#126054">
+<header><strong>SRMS DRONA</strong><nav><a href="demo.mp4">Watch demo</a><a href="https://github.com/dgexplores/DRONA">Source ↗</a></nav></header>
+<main>
+<small>Staff training / Interactive example</small>
+<h1>Can the shift begin?</h1>
+<p>A new receptionist needs to learn the visitor check-in procedure. Try the lesson and assessment.</p>
+<section>
+<article><h2>Visitor check-in</h2><button class="alt" id="lang">हिन्दी</button><p id="lesson">Confirm the appointment with the host before issuing a visitor badge. Record the arrival and return the badge at checkout.</p>
+<label id="prompt">What comes before issuing the badge?</label><select id="answer" aria-labelledby="prompt"><option>Record checkout</option><option>Confirm with the host</option></select>
+<button id="go">Submit answer</button><p>Illustrative lesson · No staff records or credentials issued.</p></article>
+<aside aria-live="polite">
+<small>Training record</small>
+<h2 id="result">Assessment pending</h2>
+<p id="why">Read the procedure and submit an answer.</p>
+<p id="next">A passing answer unlocks the example completion record.</p>
+</aside>
+</section>
+</main>
+</body></html>
