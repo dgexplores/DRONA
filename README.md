@@ -1,5 +1,20 @@
 # DRONA — Staff Learning & Training Platform
 
+## Can the shift begin?
+
+[**Try the interactive demo**](https://dgexplores.github.io/DRONA/) · [**Watch the captioned walkthrough**](https://dgexplores.github.io/DRONA/demo.mp4) · [Demo source](interviewer-demo/)
+
+A department needs new receptionists to follow its visitor check-in procedure. Staff study a lesson, answer questions and repeat missed material. The department head can monitor completion in the full portal.
+
+**Try it.** Switch between English and Hindi. Submit the first answer, read the correction and retry with host confirmation. The sample shows how feedback changes a learner’s next action.
+
+**What the result means.** This browser exercise uses a fictional lesson and local grading. It cannot issue a staff credential. The authenticated Django portal checks lesson progress and assessment results before issuing a QR-verifiable certificate.
+
+[![SRMS DRONA sample workflow](interviewer-demo/preview.png)](https://dgexplores.github.io/DRONA/demo.mp4)
+
+---
+
+
 [![Open the live DRONA app](https://img.shields.io/badge/Open%20DRONA-Live%20app-087f72?style=for-the-badge)](https://dronav2.onrender.com/)
 
 **[Sign in with your employee ID →](https://dronav2.onrender.com/login/)**
